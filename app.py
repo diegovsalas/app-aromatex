@@ -1,6 +1,5 @@
 import streamlit as st
 import streamlit.components.v1 as components
-from st_clickable_images import clickable_images
 from supabase import create_client
 from datetime import datetime, timezone
 import base64
@@ -28,36 +27,18 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400&display=swap');
 
-:root {
-    --bg:    #0F1D16;
-    --sage:  #54866B;
-    --gold:  #B69B53;
-    --terra: #B46161;
-    --ivory: #F5F1EA;
-}
-
 html, body {
     overflow: hidden !important;
     overscroll-behavior: none !important;
     position: fixed !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    margin: 0 !important; padding: 0 !important;
     touch-action: none !important;
-    -webkit-user-select: none !important;
-    user-select: none !important;
+    -webkit-user-select: none !important; user-select: none !important;
 }
 
 .stApp {
     background: linear-gradient(155deg, #0F1D16 0%, #0A1410 55%, #060D09 100%) !important;
-}
-
-[data-testid="stMain"] {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-height: 100vh !important;
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -65,10 +46,10 @@ html, body {
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
-    max-width: 500px !important;
+    max-width: 520px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    padding: 0 40px !important;
+    padding: 7vh 32px 0 !important;
 }
 
 #MainMenu, footer, header,
@@ -78,91 +59,89 @@ html, body {
 
 iframe { border: none !important; pointer-events: auto !important; }
 
-.logo-area { text-align: center; margin-bottom: 20px; }
+/* Logo */
+.logo-area { text-align: center; margin-bottom: 18px; }
 .logo-area img {
-    max-width: 150px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
+    max-width: 150px; height: auto;
+    display: block; margin: 0 auto;
     filter: brightness(0) invert(1);
     opacity: 0.9;
 }
 
+/* Divisor dorado */
 .divisor {
-    width: 32px;
-    height: 1px;
-    background-color: var(--gold);
-    opacity: 0.4;
-    margin: 0 auto 28px;
+    width: 32px; height: 1px;
+    background-color: #B69B53; opacity: 0.45;
+    margin: 0 auto 24px;
 }
 
+/* Puntos de progreso */
 .progreso {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 22px;
+    display: flex; justify-content: center;
+    gap: 10px; margin-bottom: 20px;
 }
-.dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(245,241,234,0.18);
-    transition: background 0.3s;
-}
-.dot.activo { background: var(--gold); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(245,241,234,0.18); }
+.dot.activo { background: #B69B53; }
 
+/* Pregunta */
 .pregunta {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 25px;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ivory);
-    text-align: center;
-    line-height: 1.55;
-    margin-bottom: 40px;
-    letter-spacing: 0.01em;
-    opacity: 0.92;
+    font-size: 24px; font-weight: 400; font-style: italic;
+    color: #F5F1EA;
+    text-align: center; line-height: 1.55; margin-bottom: 32px;
 }
 
+/* Icono sobre cada botón */
+.icono-wrap { text-align: center; margin-bottom: 10px; }
+.icono-wrap img { width: 88px; height: 88px; display: block; margin: 0 auto; }
+
+/* Botones transparentes */
+[data-testid="stButton"] > button {
+    background: transparent !important;
+    border: 1px solid rgba(245,241,234,0.2) !important;
+    color: rgba(245,241,234,0.6) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 300 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    border-radius: 3px !important;
+    padding: 10px 4px !important;
+    width: 100% !important;
+    box-shadow: none !important;
+}
+[data-testid="stButton"] > button:hover,
+[data-testid="stButton"] > button:focus {
+    border-color: rgba(182,155,83,0.55) !important;
+    color: #B69B53 !important;
+    background: rgba(182,155,83,0.06) !important;
+    box-shadow: none !important;
+}
+
+/* Etiquetas escala */
 .etiquetas {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 16px;
+    display: flex; justify-content: space-between;
+    margin-top: 10px;
     font-family: 'Poppins', sans-serif;
-    font-size: 10px;
-    font-weight: 300;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ivory);
-    opacity: 0.4;
+    font-size: 9px; font-weight: 300;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(245,241,234,0.3);
 }
 
-.gracias-area { text-align: center; padding: 20px 0; }
+/* Pantalla gracias */
+.gracias-area { text-align: center; padding: 24px 0; }
 .gracias-puntos {
-    font-family: 'Poppins', sans-serif;
-    font-size: 11px;
-    color: var(--gold);
-    opacity: 0.6;
-    letter-spacing: 14px;
-    margin-bottom: 28px;
+    font-family: 'Poppins', sans-serif; font-size: 11px;
+    color: #B69B53; opacity: 0.6; letter-spacing: 14px; margin-bottom: 28px;
 }
 .gracias-titulo {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 29px;
-    font-weight: 400;
-    color: var(--ivory);
-    line-height: 1.4;
-    margin-bottom: 16px;
-    opacity: 0.95;
+    font-size: 29px; font-weight: 400;
+    color: #F5F1EA; line-height: 1.4; margin-bottom: 14px;
 }
 .gracias-sub {
-    font-family: 'Poppins', sans-serif;
-    font-size: 10px;
-    font-weight: 300;
-    color: var(--ivory);
-    opacity: 0.4;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 300;
+    color: rgba(245,241,234,0.38); letter-spacing: 0.2em; text-transform: uppercase;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -181,46 +160,50 @@ def cargar_img(nombre):
 
 logo_b64 = cargar_img("Aromatex_Logo_Pagina-removebg-preview.png")
 
-IMGS_AGRADO     = [cargar_img("Me agrada.svg"), cargar_img("Me es indiferente.svg"), cargar_img("No me agrada.svg")]
-ETIQ_AGRADO     = ["Me agrada", "Me es indiferente", "No me agrada"]
-
-IMGS_INTENSIDAD = [cargar_img("Muy suave.svg"), cargar_img("Ideal.svg"), cargar_img("Muy intenso.svg")]
-ETIQ_INTENSIDAD = ["Muy suave", "Ideal", "Muy intenso"]
-
-ICON_STYLE = {
-    "display": "flex", "justify-content": "center",
-    "gap": "28px", "background": "transparent", "padding": "6px 0",
+AGRADO = {
+    "imgs":  [cargar_img("Me agrada.svg"), cargar_img("Me es indiferente.svg"), cargar_img("No me agrada.svg")],
+    "etiq":  ["Me agrada", "Me es indiferente", "No me agrada"],
+    "left":  "Me agrada", "right": "No me agrada",
 }
-IMG_STYLE = {"width": "110px", "height": "110px", "cursor": "pointer"}
+INTENSIDAD = {
+    "imgs":  [cargar_img("Muy suave.svg"), cargar_img("Ideal.svg"), cargar_img("Muy intenso.svg")],
+    "etiq":  ["Muy suave", "Ideal", "Muy intenso"],
+    "left":  "Muy suave", "right": "Muy intenso",
+}
 
 if "paso"     not in st.session_state: st.session_state["paso"]     = 1
 if "agrado"   not in st.session_state: st.session_state["agrado"]   = None
 if "form_key" not in st.session_state: st.session_state["form_key"] = 0
 if "enviado"  not in st.session_state: st.session_state["enviado"]  = False
 
-def mostrar_header():
+def header():
     st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
     st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
+
+def mostrar_opciones(data, prefijo):
+    cols = st.columns(3)
+    seleccion = -1
+    for i, col in enumerate(cols):
+        with col:
+            st.markdown(f'<div class="icono-wrap"><img src="{data["imgs"][i]}" alt="{data["etiq"][i]}"></div>', unsafe_allow_html=True)
+            if st.button(data["etiq"][i], key=f"{prefijo}_{i}_{st.session_state['form_key']}", use_container_width=True):
+                seleccion = i
+    return seleccion
 
 placeholder = st.empty()
 
 if not st.session_state["enviado"]:
     with placeholder.container():
-        mostrar_header()
+        header()
 
         if st.session_state["paso"] == 1:
             st.markdown('<div class="progreso"><span class="dot activo"></span><span class="dot"></span></div>', unsafe_allow_html=True)
             st.markdown('<div class="pregunta">¿Qué te parece el aroma<br>de este espacio?</div>', unsafe_allow_html=True)
+            seleccion = mostrar_opciones(AGRADO, "agrado")
+            st.markdown(f'<div class="etiquetas"><span>{AGRADO["left"]}</span><span>{AGRADO["right"]}</span></div>', unsafe_allow_html=True)
 
-            clic = clickable_images(
-                IMGS_AGRADO, titles=ETIQ_AGRADO,
-                div_style=ICON_STYLE, img_style=IMG_STYLE,
-                key=f"agrado_{st.session_state['form_key']}"
-            )
-            st.markdown('<div class="etiquetas"><span>Me agrada</span><span>No me agrada</span></div>', unsafe_allow_html=True)
-
-            if clic > -1:
-                st.session_state["agrado"]   = ETIQ_AGRADO[clic]
+            if seleccion > -1:
+                st.session_state["agrado"]   = AGRADO["etiq"][seleccion]
                 st.session_state["paso"]     = 2
                 st.session_state["form_key"] += 1
                 st.rerun()
@@ -228,31 +211,27 @@ if not st.session_state["enviado"]:
         else:
             st.markdown('<div class="progreso"><span class="dot activo"></span><span class="dot activo"></span></div>', unsafe_allow_html=True)
             st.markdown('<div class="pregunta">¿Cómo percibes la intensidad<br>del aroma?</div>', unsafe_allow_html=True)
+            seleccion = mostrar_opciones(INTENSIDAD, "intensidad")
+            st.markdown(f'<div class="etiquetas"><span>{INTENSIDAD["left"]}</span><span>{INTENSIDAD["right"]}</span></div>', unsafe_allow_html=True)
 
-            clic = clickable_images(
-                IMGS_INTENSIDAD, titles=ETIQ_INTENSIDAD,
-                div_style=ICON_STYLE, img_style=IMG_STYLE,
-                key=f"intensidad_{st.session_state['form_key']}"
-            )
-            st.markdown('<div class="etiquetas"><span>Muy suave</span><span>Muy intenso</span></div>', unsafe_allow_html=True)
-
-            if clic > -1:
+            if seleccion > -1:
                 try:
                     db.table("respuestas").insert({
                         "fecha":      datetime.now(timezone.utc).isoformat(),
                         "sucursal":   "General",
                         "agrado":     st.session_state["agrado"],
-                        "intensidad": ETIQ_INTENSIDAD[clic],
+                        "intensidad": INTENSIDAD["etiq"][seleccion],
                     }).execute()
                 except Exception as e:
-                    st.error(f"Error: {e}")
+                    st.error(f"Error Supabase: {e}")
+                    time.sleep(3)
                 st.session_state["enviado"]  = True
                 st.session_state["form_key"] += 1
                 st.rerun()
 
 else:
     with placeholder.container():
-        mostrar_header()
+        header()
         st.markdown("""
             <div class="gracias-area">
                 <div class="gracias-puntos">· · ·</div>
