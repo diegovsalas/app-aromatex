@@ -31,6 +31,21 @@ components.html(js_lockdown, height=0, width=0)
 st.markdown("""
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-dark:    #052D26;
+            --primary-mid:     #0D5547;
+            --primary-light:   #EDEDED;
+            --sec-mint:        #C9DAD0;
+            --sec-cream:       #EEEFDB;
+            --sec-deep:        #014035;
+            --sec-offwhite:    #F6F6F6;
+            --text-dark:       #231F20;
+            --text-mid:        #4F4F4F;
+            --text-soft:       #757575;
+            --text-black:      #121212;
+        }
+
         html, body {
             font-family: 'Poppins', sans-serif !important;
             overflow: hidden !important; overscroll-behavior: none !important;
@@ -38,17 +53,39 @@ st.markdown("""
             margin: 0 !important; padding: 0 !important;
             touch-action: none !important; -webkit-user-select: none !important; user-select: none !important;
         }
-        .stApp { background-color: #6A4C9C !important; }
+
+        /* Fondo pantalla */
+        .stApp { background-color: var(--primary-dark) !important; }
+
+        /* Tarjeta blanca */
         [data-testid="stMainBlockContainer"] {
-            background-color: white !important; border-radius: 20px !important;
-            padding: 40px !important; box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
-            max-width: 600px !important; margin: 15vh auto !important;
+            background-color: var(--sec-offwhite) !important;
+            border-radius: 20px !important;
+            padding: 40px !important;
+            box-shadow: 0 10px 30px rgba(5, 45, 38, 0.35) !important;
+            max-width: 600px !important;
+            margin: 15vh auto !important;
         }
+
         #MainMenu, footer, header, [data-testid="stHeader"] { display: none !important; }
         iframe { border: none !important; pointer-events: auto !important; }
-        .card-title { color: #888; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-align: center; margin-bottom: 10px; }
-        .card-question { color: #333; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; margin-bottom: 30px; }
-        .labels-container { display: flex; justify-content: space-between; padding: 0 15px; margin-top: -10px; color: #888; font-size: 14px; font-weight: 600; }
+
+        .card-title {
+            color: var(--text-soft);
+            font-size: 14px; font-weight: 600;
+            letter-spacing: 2px; text-align: center; margin-bottom: 10px;
+        }
+        .card-question {
+            color: var(--text-dark);
+            font-size: 24px; font-weight: 700;
+            line-height: 1.3; text-align: center; margin-bottom: 30px;
+        }
+        .labels-container {
+            display: flex; justify-content: space-between;
+            padding: 0 15px; margin-top: -10px;
+            color: var(--text-soft); font-size: 14px; font-weight: 600;
+        }
+        .thanks-icon { font-size: 80px; text-align: center; color: var(--primary-mid); margin: 20px 0; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -84,7 +121,7 @@ if not st.session_state['enviado']:
         clic = clickable_images(
             imagenes,
             titles=["Terrible", "Malo", "Regular", "Bueno", "Excelente"],
-            div_style={"display": "flex", "justify-content": "space-between", "gap": "10px", "background-color": "white", "padding": "10px"},
+            div_style={"display": "flex", "justify-content": "space-between", "gap": "10px", "background-color": "#F6F6F6", "padding": "10px"},
             img_style={"width": "65px", "height": "65px", "cursor": "pointer", "transition": "transform 0.2s"}
         )
 
@@ -106,7 +143,7 @@ if not st.session_state['enviado']:
 else:
     with placeholder.container():
         st.markdown('<div class="card-title">AROMATEX</div>', unsafe_allow_html=True)
-        st.markdown('<div style="font-size: 80px; text-align: center; color: #4CAF50; margin: 20px 0;">✅</div>', unsafe_allow_html=True)
+        st.markdown('<div class="thanks-icon">✅</div>', unsafe_allow_html=True)
         st.markdown('<div class="card-question">¡Gracias por tu opinión!</div>', unsafe_allow_html=True)
         time.sleep(3)
         st.session_state['enviado'] = False
