@@ -1,3 +1,3 @@
 streamlit
-pyairtable
+supabase
 st-clickable-images
