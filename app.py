@@ -10,7 +10,7 @@ import time
 # --- 1. CONFIGURACIÓN ---
 st.set_page_config(page_title="Evaluación Aromatex", page_icon="🌸", layout="centered")
 
-# --- 2. ESCUDO ANTI-ZOOM (JAVASCRIPT) ---
+# --- 2. ESCUDO ANTI-ZOOM ---
 js_lockdown = """
 <script>
     const doc = window.parent.document;
@@ -33,17 +33,11 @@ st.markdown("""
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
         :root {
-            --primary-dark:    #052D26;
-            --primary-mid:     #0D5547;
-            --primary-light:   #EDEDED;
-            --sec-mint:        #C9DAD0;
-            --sec-cream:       #EEEFDB;
-            --sec-deep:        #014035;
-            --sec-offwhite:    #F6F6F6;
-            --text-dark:       #231F20;
-            --text-mid:        #4F4F4F;
-            --text-soft:       #757575;
-            --text-black:      #121212;
+            --primary-dark:  #052D26;
+            --primary-mid:   #0D5547;
+            --sec-offwhite:  #F6F6F6;
+            --text-dark:     #231F20;
+            --text-soft:     #757575;
         }
 
         html, body {
@@ -53,38 +47,18 @@ st.markdown("""
             margin: 0 !important; padding: 0 !important;
             touch-action: none !important; -webkit-user-select: none !important; user-select: none !important;
         }
-
-        /* Fondo pantalla */
         .stApp { background-color: var(--primary-dark) !important; }
-
-        /* Tarjeta blanca */
         [data-testid="stMainBlockContainer"] {
             background-color: var(--sec-offwhite) !important;
-            border-radius: 20px !important;
-            padding: 40px !important;
-            box-shadow: 0 10px 30px rgba(5, 45, 38, 0.35) !important;
-            max-width: 600px !important;
-            margin: 15vh auto !important;
+            border-radius: 20px !important; padding: 40px !important;
+            box-shadow: 0 10px 30px rgba(5,45,38,0.35) !important;
+            max-width: 600px !important; margin: 15vh auto !important;
         }
-
         #MainMenu, footer, header, [data-testid="stHeader"] { display: none !important; }
         iframe { border: none !important; pointer-events: auto !important; }
-
-        .card-title {
-            color: var(--text-soft);
-            font-size: 14px; font-weight: 600;
-            letter-spacing: 2px; text-align: center; margin-bottom: 10px;
-        }
-        .card-question {
-            color: var(--text-dark);
-            font-size: 24px; font-weight: 700;
-            line-height: 1.3; text-align: center; margin-bottom: 30px;
-        }
-        .labels-container {
-            display: flex; justify-content: space-between;
-            padding: 0 15px; margin-top: -10px;
-            color: var(--text-soft); font-size: 14px; font-weight: 600;
-        }
+        .card-title { color: var(--text-soft); font-size: 14px; font-weight: 600; letter-spacing: 2px; text-align: center; margin-bottom: 10px; }
+        .card-question { color: var(--text-dark); font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; margin-bottom: 30px; }
+        .labels-container { display: flex; justify-content: space-between; padding: 0 15px; margin-top: -10px; color: var(--text-soft); font-size: 14px; font-weight: 600; }
         .thanks-icon { font-size: 80px; text-align: center; color: var(--primary-mid); margin: 20px 0; }
     </style>
 """, unsafe_allow_html=True)
@@ -109,10 +83,13 @@ imagenes = [
     cargar_imagen("excelente.png")
 ]
 
-# --- 6. INTERFAZ ---
+# --- 6. ESTADO ---
 if 'enviado' not in st.session_state: st.session_state['enviado'] = False
+if 'form_key' not in st.session_state: st.session_state['form_key'] = 0
+
 placeholder = st.empty()
 
+# --- 7. INTERFAZ ---
 if not st.session_state['enviado']:
     with placeholder.container():
         st.markdown('<div class="card-title">AROMATEX</div>', unsafe_allow_html=True)
@@ -122,7 +99,8 @@ if not st.session_state['enviado']:
             imagenes,
             titles=["Terrible", "Malo", "Regular", "Bueno", "Excelente"],
             div_style={"display": "flex", "justify-content": "space-between", "gap": "10px", "background-color": "#F6F6F6", "padding": "10px"},
-            img_style={"width": "65px", "height": "65px", "cursor": "pointer", "transition": "transform 0.2s"}
+            img_style={"width": "65px", "height": "65px", "cursor": "pointer", "transition": "transform 0.2s"},
+            key=f"rating_{st.session_state['form_key']}"
         )
 
         st.markdown('<div class="labels-container"><span>Terrible</span><span>Excelente</span></div>', unsafe_allow_html=True)
@@ -138,6 +116,7 @@ if not st.session_state['enviado']:
             except Exception as e:
                 st.error(f"❌ Error al guardar: {e}")
             st.session_state['enviado'] = True
+            st.session_state['form_key'] += 1  # fuerza reset del componente
             st.rerun()
 
 else:
