@@ -45,14 +45,11 @@ html, body {
     background: linear-gradient(155deg, #052D26 0%, #031A17 55%, #020D0B 100%) !important;
 }
 
-/* Centrado vertical full screen */
 [data-testid="stMain"] {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
-    align-items: center !important;
     min-height: 100vh !important;
-    padding: 0 !important;
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -82,6 +79,7 @@ iframe { border: none !important; pointer-events: auto !important; }
     height: auto;
     display: block;
     margin: 0 auto;
+    filter: brightness(0) invert(1);
 }
 
 .divisor {
@@ -147,50 +145,20 @@ iframe { border: none !important; pointer-events: auto !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# Supabase
 db = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 
-# SVG con stroke-opacity/fill-opacity (sin rgba en atributos)
-def svg_b64(svg: str) -> str:
-    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
-
-ICO_1 = svg_b64("""<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="55" cy="55" r="50" fill="none" stroke="#C9DAD0" stroke-width="1.5" stroke-opacity="0.3"/>
-  <path d="M32 60 Q40 49 48 60 Q56 71 64 60 Q72 49 80 60"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.4"/>
-</svg>""")
-
-ICO_2 = svg_b64("""<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="55" cy="55" r="50" fill="none" stroke="#C9DAD0" stroke-width="1.5" stroke-opacity="0.65"/>
-  <path d="M28 48 Q37 36 46 48 Q55 60 64 48 Q73 36 82 48"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8"/>
-  <path d="M28 64 Q37 52 46 64 Q55 76 64 64 Q73 52 82 64"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.4"/>
-</svg>""")
-
-ICO_3 = svg_b64("""<svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="55" cy="55" r="50" fill="#C9DAD0" fill-opacity="0.07"/>
-  <circle cx="55" cy="55" r="50" fill="none" stroke="#C9DAD0" stroke-width="1.5" stroke-opacity="0.95"/>
-  <path d="M24 42 Q33 29 42 42 Q51 55 60 42 Q69 29 78 42"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/>
-  <path d="M24 57 Q33 44 42 57 Q51 70 60 57 Q69 44 78 57"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.65"/>
-  <path d="M24 72 Q33 59 42 72 Q51 85 60 72 Q69 59 78 72"
-        fill="none" stroke="#C9DAD0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.35"/>
-</svg>""")
-
-# Logo — rutas alternativas para Streamlit Cloud
 def cargar_png(nombre):
-    for base in [os.path.dirname(os.path.abspath(__file__)), os.getcwd(), "."]:
-        ruta = os.path.join(base, nombre)
+    for base in [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]:
         try:
-            with open(ruta, "rb") as f:
+            with open(os.path.join(base, nombre), "rb") as f:
                 return "data:image/png;base64," + base64.b64encode(f.read()).decode()
         except:
             continue
     return ""
 
 logo_b64  = cargar_png("Aromatex_Logo_Pagina-removebg-preview.png")
+# 3 niveles usando los PNGs existentes
+imagenes  = [cargar_png("malo.png"), cargar_png("regular.png"), cargar_png("excelente.png")]
 ETIQUETAS = ["Decepcionante", "Agradable", "Excepcional"]
 
 if "enviado"  not in st.session_state: st.session_state["enviado"]  = False
@@ -200,13 +168,12 @@ placeholder = st.empty()
 
 if not st.session_state["enviado"]:
     with placeholder.container():
-        if logo_b64:
-            st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
         st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
         st.markdown('<div class="pregunta">¿Cómo describirías el aroma<br>de nuestra sucursal hoy?</div>', unsafe_allow_html=True)
 
         clic = clickable_images(
-            [ICO_1, ICO_2, ICO_3],
+            imagenes,
             titles=ETIQUETAS,
             div_style={
                 "display": "flex",
@@ -246,8 +213,7 @@ if not st.session_state["enviado"]:
 
 else:
     with placeholder.container():
-        if logo_b64:
-            st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
         st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
         st.markdown("""
             <div class="gracias-area">
