@@ -28,6 +28,14 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400&display=swap');
 
+:root {
+    --bg:    #0F1D16;
+    --sage:  #54866B;
+    --gold:  #B69B53;
+    --terra: #B46161;
+    --ivory: #F5F1EA;
+}
+
 html, body {
     overflow: hidden !important;
     overscroll-behavior: none !important;
@@ -42,7 +50,7 @@ html, body {
 }
 
 .stApp {
-    background: linear-gradient(155deg, #052D26 0%, #031A17 55%, #020D0B 100%) !important;
+    background: linear-gradient(155deg, #0F1D16 0%, #0A1410 55%, #060D09 100%) !important;
 }
 
 [data-testid="stMain"] {
@@ -70,36 +78,50 @@ html, body {
 
 iframe { border: none !important; pointer-events: auto !important; }
 
-.logo-area {
-    text-align: center;
-    margin-bottom: 24px;
-}
+.logo-area { text-align: center; margin-bottom: 20px; }
 .logo-area img {
-    max-width: 160px;
+    max-width: 150px;
     height: auto;
     display: block;
     margin: 0 auto;
     filter: brightness(0) invert(1);
+    opacity: 0.9;
 }
 
 .divisor {
     width: 32px;
     height: 1px;
-    background-color: #C9DAD0;
-    opacity: 0.3;
-    margin: 0 auto 32px;
+    background-color: var(--gold);
+    opacity: 0.4;
+    margin: 0 auto 28px;
 }
+
+.progreso {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(245,241,234,0.18);
+    transition: background 0.3s;
+}
+.dot.activo { background: var(--gold); }
 
 .pregunta {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 400;
     font-style: italic;
-    color: rgba(255,255,255,0.9);
+    color: var(--ivory);
     text-align: center;
     line-height: 1.55;
-    margin-bottom: 44px;
+    margin-bottom: 40px;
     letter-spacing: 0.01em;
+    opacity: 0.92;
 }
 
 .etiquetas {
@@ -109,36 +131,36 @@ iframe { border: none !important; pointer-events: auto !important; }
     font-family: 'Poppins', sans-serif;
     font-size: 10px;
     font-weight: 300;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #C9DAD0;
-    opacity: 0.5;
+    color: var(--ivory);
+    opacity: 0.4;
 }
 
 .gracias-area { text-align: center; padding: 20px 0; }
 .gracias-puntos {
     font-family: 'Poppins', sans-serif;
     font-size: 11px;
-    font-weight: 300;
-    color: #C9DAD0;
-    opacity: 0.4;
+    color: var(--gold);
+    opacity: 0.6;
     letter-spacing: 14px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
 .gracias-titulo {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 400;
-    color: rgba(255,255,255,0.93);
+    color: var(--ivory);
     line-height: 1.4;
     margin-bottom: 16px;
+    opacity: 0.95;
 }
 .gracias-sub {
     font-family: 'Poppins', sans-serif;
     font-size: 10px;
     font-weight: 300;
-    color: #C9DAD0;
-    opacity: 0.5;
+    color: var(--ivory);
+    opacity: 0.4;
     letter-spacing: 0.2em;
     text-transform: uppercase;
 }
@@ -147,74 +169,90 @@ iframe { border: none !important; pointer-events: auto !important; }
 
 db = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 
-def cargar_png(nombre):
+def cargar_img(nombre):
+    mime = "image/svg+xml" if nombre.endswith(".svg") else "image/png"
     for base in [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]:
         try:
             with open(os.path.join(base, nombre), "rb") as f:
-                return "data:image/png;base64," + base64.b64encode(f.read()).decode()
+                return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
         except:
             continue
     return ""
 
-logo_b64  = cargar_png("Aromatex_Logo_Pagina-removebg-preview.png")
-# 3 niveles usando los PNGs existentes
-imagenes  = [cargar_png("malo.png"), cargar_png("regular.png"), cargar_png("excelente.png")]
-ETIQUETAS = ["Decepcionante", "Agradable", "Excepcional"]
+logo_b64 = cargar_img("Aromatex_Logo_Pagina-removebg-preview.png")
 
-if "enviado"  not in st.session_state: st.session_state["enviado"]  = False
+IMGS_AGRADO     = [cargar_img("Me agrada.svg"), cargar_img("Me es indiferente.svg"), cargar_img("No me agrada.svg")]
+ETIQ_AGRADO     = ["Me agrada", "Me es indiferente", "No me agrada"]
+
+IMGS_INTENSIDAD = [cargar_img("Muy suave.svg"), cargar_img("Ideal.svg"), cargar_img("Muy intenso.svg")]
+ETIQ_INTENSIDAD = ["Muy suave", "Ideal", "Muy intenso"]
+
+ICON_STYLE = {
+    "display": "flex", "justify-content": "center",
+    "gap": "28px", "background": "transparent", "padding": "6px 0",
+}
+IMG_STYLE = {"width": "110px", "height": "110px", "cursor": "pointer"}
+
+if "paso"     not in st.session_state: st.session_state["paso"]     = 1
+if "agrado"   not in st.session_state: st.session_state["agrado"]   = None
 if "form_key" not in st.session_state: st.session_state["form_key"] = 0
+if "enviado"  not in st.session_state: st.session_state["enviado"]  = False
+
+def mostrar_header():
+    st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
 
 placeholder = st.empty()
 
 if not st.session_state["enviado"]:
     with placeholder.container():
-        st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="pregunta">¿Cómo describirías el aroma<br>de nuestra sucursal hoy?</div>', unsafe_allow_html=True)
+        mostrar_header()
 
-        clic = clickable_images(
-            imagenes,
-            titles=ETIQUETAS,
-            div_style={
-                "display": "flex",
-                "justify-content": "center",
-                "gap": "32px",
-                "background": "transparent",
-                "padding": "6px 0",
-            },
-            img_style={
-                "width": "110px",
-                "height": "110px",
-                "cursor": "pointer",
-            },
-            key=f"rating_{st.session_state['form_key']}"
-        )
+        if st.session_state["paso"] == 1:
+            st.markdown('<div class="progreso"><span class="dot activo"></span><span class="dot"></span></div>', unsafe_allow_html=True)
+            st.markdown('<div class="pregunta">¿Qué te parece el aroma<br>de este espacio?</div>', unsafe_allow_html=True)
 
-        st.markdown("""
-            <div class="etiquetas">
-                <span>Decepcionante</span>
-                <span>Excepcional</span>
-            </div>
-        """, unsafe_allow_html=True)
+            clic = clickable_images(
+                IMGS_AGRADO, titles=ETIQ_AGRADO,
+                div_style=ICON_STYLE, img_style=IMG_STYLE,
+                key=f"agrado_{st.session_state['form_key']}"
+            )
+            st.markdown('<div class="etiquetas"><span>Me agrada</span><span>No me agrada</span></div>', unsafe_allow_html=True)
 
-        if clic > -1:
-            try:
-                db.table("respuestas").insert({
-                    "fecha":        datetime.now(timezone.utc).isoformat(),
-                    "sucursal":     "General",
-                    "calificacion": [1, 2, 3][clic],
-                    "etiqueta":     ETIQUETAS[clic],
-                }).execute()
-            except Exception as e:
-                st.error(f"Error: {e}")
-            st.session_state["enviado"]  = True
-            st.session_state["form_key"] += 1
-            st.rerun()
+            if clic > -1:
+                st.session_state["agrado"]   = ETIQ_AGRADO[clic]
+                st.session_state["paso"]     = 2
+                st.session_state["form_key"] += 1
+                st.rerun()
+
+        else:
+            st.markdown('<div class="progreso"><span class="dot activo"></span><span class="dot activo"></span></div>', unsafe_allow_html=True)
+            st.markdown('<div class="pregunta">¿Cómo percibes la intensidad<br>del aroma?</div>', unsafe_allow_html=True)
+
+            clic = clickable_images(
+                IMGS_INTENSIDAD, titles=ETIQ_INTENSIDAD,
+                div_style=ICON_STYLE, img_style=IMG_STYLE,
+                key=f"intensidad_{st.session_state['form_key']}"
+            )
+            st.markdown('<div class="etiquetas"><span>Muy suave</span><span>Muy intenso</span></div>', unsafe_allow_html=True)
+
+            if clic > -1:
+                try:
+                    db.table("respuestas").insert({
+                        "fecha":      datetime.now(timezone.utc).isoformat(),
+                        "sucursal":   "General",
+                        "agrado":     st.session_state["agrado"],
+                        "intensidad": ETIQ_INTENSIDAD[clic],
+                    }).execute()
+                except Exception as e:
+                    st.error(f"Error: {e}")
+                st.session_state["enviado"]  = True
+                st.session_state["form_key"] += 1
+                st.rerun()
 
 else:
     with placeholder.container():
-        st.markdown(f'<div class="logo-area"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="divisor"></div>', unsafe_allow_html=True)
+        mostrar_header()
         st.markdown("""
             <div class="gracias-area">
                 <div class="gracias-puntos">· · ·</div>
@@ -224,4 +262,6 @@ else:
         """, unsafe_allow_html=True)
         time.sleep(3)
         st.session_state["enviado"] = False
+        st.session_state["paso"]    = 1
+        st.session_state["agrado"]  = None
         st.rerun()
