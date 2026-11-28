@@ -56,9 +56,9 @@ st.markdown("""
         }
         #MainMenu, footer, header, [data-testid="stHeader"] { display: none !important; }
         iframe { border: none !important; pointer-events: auto !important; }
-        .logo-container { text-align: center; margin-bottom: 20px; }
-        .logo-container img { max-width: 180px; height: auto; }
-        .card-question { color: var(--text-dark); font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; margin-bottom: 30px; }
+        .logo-container { text-align: center; margin-bottom: 12px; }
+        .logo-container img { max-width: 100px; height: auto; }
+        .card-question { color: var(--text-dark); font-size: 28px; font-weight: 700; line-height: 1.3; text-align: center; margin-bottom: 30px; }
         .labels-container { display: flex; justify-content: space-between; padding: 0 15px; margin-top: -10px; color: var(--text-soft); font-size: 14px; font-weight: 600; }
         .thanks-icon { font-size: 80px; text-align: center; color: var(--primary-mid); margin: 20px 0; }
     </style>
