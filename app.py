@@ -56,7 +56,8 @@ st.markdown("""
         }
         #MainMenu, footer, header, [data-testid="stHeader"] { display: none !important; }
         iframe { border: none !important; pointer-events: auto !important; }
-        .card-title { color: var(--text-soft); font-size: 14px; font-weight: 600; letter-spacing: 2px; text-align: center; margin-bottom: 10px; }
+        .logo-container { text-align: center; margin-bottom: 20px; }
+        .logo-container img { max-width: 180px; height: auto; }
         .card-question { color: var(--text-dark); font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; margin-bottom: 30px; }
         .labels-container { display: flex; justify-content: space-between; padding: 0 15px; margin-top: -10px; color: var(--text-soft); font-size: 14px; font-weight: 600; }
         .thanks-icon { font-size: 80px; text-align: center; color: var(--primary-mid); margin: 20px 0; }
@@ -75,6 +76,8 @@ def cargar_imagen(nombre):
         with open(ruta, "rb") as f: return f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
     except: return ""
 
+logo_b64 = cargar_imagen("Aromatex_Logo_Pagina-removebg-preview.png")
+
 imagenes = [
     cargar_imagen("malo.png"),
     cargar_imagen("malo.png"),
@@ -92,7 +95,7 @@ placeholder = st.empty()
 # --- 7. INTERFAZ ---
 if not st.session_state['enviado']:
     with placeholder.container():
-        st.markdown('<div class="card-title">AROMATEX</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="logo-container"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
         st.markdown('<div class="card-question">¿Cómo fue tu experiencia con el aroma de esta sucursal?</div>', unsafe_allow_html=True)
 
         clic = clickable_images(
@@ -116,12 +119,12 @@ if not st.session_state['enviado']:
             except Exception as e:
                 st.error(f"❌ Error al guardar: {e}")
             st.session_state['enviado'] = True
-            st.session_state['form_key'] += 1  # fuerza reset del componente
+            st.session_state['form_key'] += 1
             st.rerun()
 
 else:
     with placeholder.container():
-        st.markdown('<div class="card-title">AROMATEX</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="logo-container"><img src="{logo_b64}" alt="Aromatex"></div>', unsafe_allow_html=True)
         st.markdown('<div class="thanks-icon">✅</div>', unsafe_allow_html=True)
         st.markdown('<div class="card-question">¡Gracias por tu opinión!</div>', unsafe_allow_html=True)
         time.sleep(3)
