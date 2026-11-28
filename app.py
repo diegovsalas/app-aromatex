@@ -11,6 +11,8 @@ st.set_page_config(page_title="Aromatex", page_icon="🌿", layout="centered")
 components.html("""
 <script>
     const doc = window.parent.document;
+
+    // Anti-zoom
     doc.addEventListener('touchmove', function(e) {
         if (e.scale !== 1 || e.touches.length > 1) e.preventDefault();
     }, { passive: false });
@@ -20,6 +22,25 @@ components.html("""
         if (now - last <= 300) e.preventDefault();
         last = now;
     }, false);
+
+    // Hacer que las imágenes disparen el botón de su columna
+    function linkImagesToButtons() {
+        doc.querySelectorAll('.icono-wrap img').forEach(function(img) {
+            if (img.dataset.linked) return;
+            img.dataset.linked = '1';
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', function() {
+                var col = img.closest('[data-testid="stColumn"]');
+                if (col) {
+                    var btn = col.querySelector('button');
+                    if (btn) btn.click();
+                }
+            });
+        });
+    }
+
+    setTimeout(linkImagesToButtons, 600);
+    new MutationObserver(linkImagesToButtons).observe(doc.body, {childList: true, subtree: true});
 </script>
 """, height=0, width=0)
 
@@ -59,31 +80,23 @@ html, body {
 
 iframe { border: none !important; pointer-events: auto !important; }
 
-/* Logo */
 .logo-area { text-align: center; margin-bottom: 18px; }
 .logo-area img {
     max-width: 150px; height: auto;
     display: block; margin: 0 auto;
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
+    filter: brightness(0) invert(1); opacity: 0.9;
 }
 
-/* Divisor dorado */
 .divisor {
     width: 32px; height: 1px;
     background-color: #B69B53; opacity: 0.45;
     margin: 0 auto 24px;
 }
 
-/* Puntos de progreso */
-.progreso {
-    display: flex; justify-content: center;
-    gap: 10px; margin-bottom: 20px;
-}
+.progreso { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(245,241,234,0.18); }
 .dot.activo { background: #B69B53; }
 
-/* Pregunta */
 .pregunta {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 24px; font-weight: 400; font-style: italic;
@@ -91,44 +104,50 @@ iframe { border: none !important; pointer-events: auto !important; }
     text-align: center; line-height: 1.55; margin-bottom: 32px;
 }
 
-/* Icono sobre cada botón */
-.icono-wrap { text-align: center; margin-bottom: 10px; }
-.icono-wrap img { width: 88px; height: 88px; display: block; margin: 0 auto; }
+/* Imagen + botón forman una sola unidad visual */
+.icono-wrap {
+    text-align: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.icono-wrap img {
+    width: 90px; height: 90px;
+    display: block; margin: 0 auto;
+    transition: transform 0.15s;
+}
+.icono-wrap img:hover { transform: scale(1.06); }
 
-/* Botones transparentes */
 [data-testid="stButton"] > button {
     background: transparent !important;
-    border: 1px solid rgba(245,241,234,0.2) !important;
-    color: rgba(245,241,234,0.6) !important;
+    border: none !important;
+    color: rgba(245,241,234,0.5) !important;
     font-family: 'Poppins', sans-serif !important;
     font-size: 10px !important;
     font-weight: 300 !important;
     letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
-    border-radius: 3px !important;
-    padding: 10px 4px !important;
+    border-radius: 0 !important;
+    padding: 8px 4px !important;
     width: 100% !important;
     box-shadow: none !important;
+    margin-top: -4px !important;
 }
 [data-testid="stButton"] > button:hover,
 [data-testid="stButton"] > button:focus {
-    border-color: rgba(182,155,83,0.55) !important;
     color: #B69B53 !important;
-    background: rgba(182,155,83,0.06) !important;
+    background: transparent !important;
     box-shadow: none !important;
 }
 
-/* Etiquetas escala */
 .etiquetas {
     display: flex; justify-content: space-between;
-    margin-top: 10px;
+    margin-top: 6px;
     font-family: 'Poppins', sans-serif;
     font-size: 9px; font-weight: 300;
     letter-spacing: 0.16em; text-transform: uppercase;
-    color: rgba(245,241,234,0.3);
+    color: rgba(245,241,234,0.25);
 }
 
-/* Pantalla gracias */
 .gracias-area { text-align: center; padding: 24px 0; }
 .gracias-puntos {
     font-family: 'Poppins', sans-serif; font-size: 11px;
