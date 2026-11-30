@@ -46,7 +46,7 @@ components.html("""
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garant:wght@400;500&display=swap');
 
 html, body {
     overflow: hidden !important;
@@ -98,8 +98,8 @@ iframe { border: none !important; pointer-events: auto !important; }
 .dot.activo { background: #B69B53; }
 
 .pregunta {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 24px; font-weight: 400; font-style: italic;
+    font-family: 'Cormorant Garant', Georgia, serif;
+    font-size: 30px; font-weight: 500;
     color: #F5F1EA;
     text-align: center; line-height: 1.55; margin-bottom: 32px;
 }
@@ -120,11 +120,11 @@ iframe { border: none !important; pointer-events: auto !important; }
 [data-testid="stButton"] > button {
     background: transparent !important;
     border: none !important;
-    color: rgba(245,241,234,0.5) !important;
-    font-family: 'Poppins', sans-serif !important;
-    font-size: 10px !important;
-    font-weight: 300 !important;
-    letter-spacing: 0.12em !important;
+    color: rgba(245,241,234,0.75) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.06em !important;
     text-transform: uppercase !important;
     border-radius: 0 !important;
     padding: 8px 4px !important;
@@ -142,25 +142,25 @@ iframe { border: none !important; pointer-events: auto !important; }
 .etiquetas {
     display: flex; justify-content: space-between;
     margin-top: 6px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 9px; font-weight: 300;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: rgba(245,241,234,0.25);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,241,234,0.5);
 }
 
 .gracias-area { text-align: center; padding: 24px 0; }
 .gracias-puntos {
-    font-family: 'Poppins', sans-serif; font-size: 11px;
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
     color: #B69B53; opacity: 0.6; letter-spacing: 14px; margin-bottom: 28px;
 }
 .gracias-titulo {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 29px; font-weight: 400;
+    font-family: 'Cormorant Garant', Georgia, serif;
+    font-size: 32px; font-weight: 500;
     color: #F5F1EA; line-height: 1.4; margin-bottom: 14px;
 }
 .gracias-sub {
-    font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 300;
-    color: rgba(245,241,234,0.38); letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400;
+    color: rgba(245,241,234,0.55); letter-spacing: 0.12em; text-transform: uppercase;
 }
 </style>
 """, unsafe_allow_html=True)
